@@ -3,8 +3,8 @@ require "tty-prompt"
 # TODO: implement the router of your app.
 class Router
   def initialize(meals_controller)
+    @meals_controller = meals_controller
     @running = true
-    # To call meal feature/actions, will need access to the controller here!
   end
 
   def run
@@ -31,7 +31,9 @@ class Router
   def route_action(choice)
     case choice
     # 1. List all Meals
+    when 1 then @meals_controller.list_meals
     # 2. Add new Meal
+    when 2 then @meals_controller.add_meal
     when 8 then stop!
     else puts "Try again..."
     end
