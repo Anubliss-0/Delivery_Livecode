@@ -4,14 +4,13 @@ require "tty-prompt"
 class Router
   def initialize(meals_controller)
     @running = true
-    # To call meal feature/actions, will need access to the controller here!
+    @meals_controller = meals_controller
+    @prompt = TTY::Prompt.new
   end
 
   def run
     while @running
-      print_menu
-      choice = gets.chomp.to_i
-      print `clear`
+      choice = print_menu
       route_action(choice)
     end
   end
@@ -19,19 +18,19 @@ class Router
   private
 
   def print_menu
-    puts "--------------------"
-    puts "------- MENU -------"
-    puts "--------------------"
-    puts "1. List all meals"
-    puts "2. Add new meal"
-    puts "8. Exit"
-    print "> "
+    @prompt.select("What size?") do |menu|
+      menu.choice name: "list meals",  value: 1
+      menu.choice name: "add meal", value: 2
+      menu.choice name: "quit",  value: 8
+    end
   end
 
   def route_action(choice)
     case choice
     # 1. List all Meals
+    when 1 then @meals_controller.list_meals
     # 2. Add new Meal
+    when 2 then @meals_controller.add_meal
     when 8 then stop!
     else puts "Try again..."
     end

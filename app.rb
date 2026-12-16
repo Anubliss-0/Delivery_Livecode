@@ -6,9 +6,9 @@ require_relative "router"
 meals_repo_csv_file = File.join(__dir__, "data/meals.csv")
 
 meals_repo = MealRepository.new(meals_repo_csv_file)
-meals_controller = MealsController.new()
+meals_controller = MealsController.new(meals_repo)
 
 
-router = Router.new()
+router = Router.new(meals_controller)
 
 router.run
